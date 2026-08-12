@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة النشر والإدارة | مكتب الحاج علي الكرجية والحاج سعد الجداع</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة النشر | مكتب الحاج علي الكرجية والحاج سعد الجداع</title>
+    <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,27 +14,25 @@
 
 <body class="admin-body">
 
-    <!-- واجهة الإدارة — للنشر فقط، الزبائن يرون index.html -->
     <header class="admin-header">
         <div class="container admin-header-content">
             <div>
-                <p class="admin-header-badge">واجهة النشر</p>
-                <h1 class="admin-header-title">🔐 لوحة إدارة البرامج</h1>
+                <p class="admin-header-badge">لوحة النشر — للإدارة فقط</p>
+                <h1 class="admin-header-title">🔐 إدارة البرامج</h1>
                 <p class="admin-header-subtitle">مكتب الحاج علي الكرجية والحاج سعد الجداع</p>
             </div>
             <div class="admin-header-actions">
-                <a href="index.html" class="btn btn-outline-gold" target="_blank">🌐 فتح موقع الزبائن</a>
+                <a href="../index.html" class="btn btn-outline-gold" target="_blank">👁 معاينة موقع الزبائن</a>
                 <button type="button" id="admin-logout-btn" class="btn btn-danger-sm" style="display:none;">خروج 🚪</button>
             </div>
         </div>
     </header>
 
-    <!-- شاشة تسجيل الدخول -->
     <div id="admin-auth-box" class="container admin-auth-container">
         <div class="admin-auth-card">
             <span class="admin-auth-icon">🔒</span>
             <h2>دخول لوحة النشر</h2>
-            <p>هذه الصفحة مخصصة للإدارة فقط. الزبائن يدخلون من <a href="index.html">الصفحة الرئيسية</a>.</p>
+            <p>هذه الصفحة للإدارة فقط — لا تشارك هذا الرابط مع الزبائن.</p>
             <form id="admin-login-form">
                 <div class="form-group">
                     <input type="password" id="admin-pin-input" placeholder="أدخل الرمز السرّي (الافتراضي 1234)" required autocomplete="current-password">
@@ -44,22 +43,15 @@
         </div>
     </div>
 
-    <!-- لوحة النشر (بعد تسجيل الدخول) -->
     <main id="admin-dashboard-content" class="container admin-dashboard" style="display: none;">
 
         <div id="firebase-setup-banner" class="admin-setup-banner">
-            <h3>⚙️ خطوة واحدة لتشتغل على كل الأجهزة</h3>
-            <ol class="admin-setup-steps">
-                <li>ادخل <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> وأنشئ مشروع مجاني</li>
-                <li>Build → Realtime Database → Create Database → <strong>Start in test mode</strong></li>
-                <li>Project Settings ⚙️ → Your apps → Web → انسخ الإعدادات</li>
-                <li>الصقها في ملف <strong>firebase-config.js</strong> واحفظ</li>
-            </ol>
-            <p class="admin-setup-note">بدون قاعدة بيانات — مجاني — أي جهاز يشوف البرامج</p>
+            <h3>⚙️ Firebase غير مربوط</h3>
+            <p>راجع ملف firebase-config.js في المشروع.</p>
         </div>
 
         <div class="admin-info-banner">
-            <p>✅ تنشر هنا → <strong>كل الأجهزة</strong> (جوال، كمبيوتر، أي متصفح) تشوف البرنامج.</p>
+            <p>✅ تنشر هنا → <strong>كل الأجهزة</strong> تشوف البرنامج على موقع الزبائن.</p>
         </div>
 
         <div class="admin-tabs-bar">
@@ -76,7 +68,7 @@
             <h3 id="current-section-title">🚌 البرامج الحالية في: قسم البر (الحافلات)</h3>
             <div class="admin-status-actions">
                 <span id="current-section-count" class="admin-count-badge">عدد البرامج: 0</span>
-                <a id="admin-preview-link" href="bus.html" class="btn btn-outline-gold btn-sm" target="_blank">👁 معاينة صفحة الزبائن</a>
+                <a id="admin-preview-link" href="../bus.html" class="btn btn-outline-gold btn-sm" target="_blank">👁 معاينة صفحة الزبائن</a>
             </div>
         </div>
 
@@ -138,16 +130,16 @@
     <footer class="site-footer admin-footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>© 2026 مكتب الحاج علي الكرجية والحاج سعد الجداع — لوحة النشر (admin.html)</p>
+                <p>© 2026 مكتب الحاج علي الكرجية والحاج سعد الجداع — لوحة النشر</p>
             </div>
         </div>
     </footer>
 
     <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-database-compat.js"></script>
-    <script src="firebase-config.js"></script>
-    <script src="programs-data.js"></script>
-    <script src="programs-admin.js"></script>
+    <script src="../firebase-config.js"></script>
+    <script src="../programs-data.js"></script>
+    <script src="../programs-admin.js"></script>
 </body>
 
 </html>

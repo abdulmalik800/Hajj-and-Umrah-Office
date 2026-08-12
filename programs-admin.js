@@ -38,10 +38,10 @@ function updateAdminSectionStatus(sectionId, count) {
     var boxTitle = document.getElementById('add-program-box-title');
 
     var sectionMeta = {
-        'bus': { name: 'قسم البر (الحافلات)', icon: '🚌', page: 'bus.html' },
-        'flight': { name: 'قسم الطيران', icon: '✈️', page: 'flight.html' },
-        'cars': { name: 'قسم السيارات الخاصة', icon: '🚗', page: 'cars.html' },
-        'installments': { name: 'قسم الأقساط', icon: '💳', page: 'installments.html' }
+        'bus': { name: 'قسم البر (الحافلات)', icon: '🚌', page: '../bus.html' },
+        'flight': { name: 'قسم الطيران', icon: '✈️', page: '../flight.html' },
+        'cars': { name: 'قسم السيارات الخاصة', icon: '🚗', page: '../cars.html' },
+        'installments': { name: 'قسم الأقساط', icon: '💳', page: '../installments.html' }
     };
 
     var meta = sectionMeta[sectionId] || { name: sectionId, icon: '📋', page: 'index.html' };

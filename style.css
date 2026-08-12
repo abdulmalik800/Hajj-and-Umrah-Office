@@ -1,0 +1,1336 @@
+/* ============================================================
+   ملف التنسيقات الرئيسي - style.css
+   موقع مكتب الحج والعمرة - طابع عثماني إسلامي
+   ============================================================ */
+
+
+/* ============================================================
+   1. المتغيرات (CSS Variables)
+   نخزن الألوان والخطوط هنا لتسهيل التعديل لاحقاً
+   غيّر قيم الألوان من مكان واحد فقط
+   ============================================================ */
+:root {
+    /* الألوان الأساسية - طابع عثماني */
+    --color-gold: #c9a227;           /* ذهبي - للعناوين والزخارف */
+    --color-gold-light: #e8c547;     /* ذهبي فاتح - للتأثيرات */
+    --color-green-dark: #0a2e1f;     /* أخضر داكن - الخلفيات الرئيسية */
+    --color-green: #1a4d3a;          /* أخضر - للعناصر الثانوية */
+    --color-navy: #0d1b3e;           /* كحلي - للتباين */
+    --color-navy-light: #1a2744;     /* كحلي فاتح */
+    --color-cream: #f5f0e6;          /* كريمي - خلفية الصفحة */
+    --color-cream-dark: #e8dfd0;     /* كريمي داكن - للحدود */
+    --color-white: #ffffff;
+    --color-text: #2c2416;             /* لون النص الأساسي */
+    --color-text-light: #5a4f3a;       /* نص ثانوي */
+
+    /* الخطوط */
+    --font-display: 'Aref Ruqaa', serif;      /* للعناوين - طابع الرقعة */
+    --font-body: 'Noto Naskh Arabic', serif; /* للنصوص - طابع النسخ */
+
+    /* المسافات */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 4rem;
+
+    /* الحدود والظلال */
+    --radius-arch: 50% 50% 0 0 / 20% 20% 0 0; /* شكل مقوس */
+    --shadow-soft: 0 4px 20px rgba(10, 46, 31, 0.15);
+    --shadow-card: 0 8px 30px rgba(13, 27, 62, 0.12);
+    --transition: 0.3s ease;
+}
+
+
+/* ============================================================
+   2. إعادة ضبط الأساسيات (Reset)
+   توحيد سلوك العناصر بين المتصفحات
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* smooth scroll - تمرير ناعم عند الضغط على روابط الأقسام */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-text);
+    line-height: 1.8;
+    direction: rtl;
+    text-align: right;
+    /* نمط زخرفي إسلامي خفيف في الخلفية */
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(26, 77, 58, 0.05) 0%, transparent 50%);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* ============================================================
+   3. الحاوية المشتركة (Container)
+   تحدّ عرض المحتوى وتوسطه على الشاشات الكبيرة
+   ============================================================ */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+
+/* ============================================================
+   4. شريط اسم المكتب (Office Name Bar)
+   أول عنصر يظهر - خلفية داكنة ونص ذهبي بارز
+   ============================================================ */
+.office-name-bar {
+    background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-navy) 100%);
+    padding: var(--spacing-md) 0;
+    text-align: center;
+    border-bottom: 3px solid var(--color-gold);
+    /* زخرفة هندسية إسلامية في الأسفل */
+    position: relative;
+}
+
+/* خط زخرفي ذهبي تحت الشريط */
+.office-name-bar::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--color-gold) 0px,
+        var(--color-gold) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+}
+
+.office-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--color-gold-light);
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+.office-tagline {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: var(--spacing-xs);
+}
+
+/* رابط اسم المكتب - للرجوع للرئيسية من صفحات الأقسام */
+.office-name-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.office-name-link:hover .office-name,
+.office-name-link:focus .office-name {
+    color: var(--color-white);
+}
+
+
+/* ============================================================
+   5. قسم البانر الرئيسي (Hero Section)
+   slider بسيط بين صورتي الكعبة والمسجد النبوي
+   الحركة بالـ CSS فقط - بدون JavaScript
+   ============================================================ */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: relative;
+    height: clamp(350px, 55vh, 550px);
+}
+
+/* كل شريحة تغطي كامل مساحة الـ slider */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* صورة خلفية الشريحة */
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* حركة التلاشي - الشريحة الأولى (الكعبة) */
+.hero-slide-kaaba {
+    animation: heroFade1 10s infinite;
+}
+
+/* حركة التلاشي - الشريحة الثانية (المسجد النبوي) */
+.hero-slide-madinah {
+    animation: heroFade2 10s infinite;
+}
+
+/* طبقة داكنة فوق الصورة لقراءة النص بوضوح */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 46, 31, 0.5) 0%,
+        rgba(13, 27, 62, 0.7) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    padding: var(--spacing-md);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    color: var(--color-gold-light);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    opacity: 0.95;
+}
+
+/* حركة التلاشي بين الشريحتين - 10 ثوانٍ دورة كاملة */
+@keyframes heroFade1 {
+    0%, 45% { opacity: 1; z-index: 2; }
+    50%, 95% { opacity: 0; z-index: 1; }
+    100% { opacity: 1; z-index: 2; }
+}
+
+@keyframes heroFade2 {
+    0%, 45% { opacity: 0; z-index: 1; }
+    50%, 95% { opacity: 1; z-index: 2; }
+    100% { opacity: 0; z-index: 1; }
+}
+
+/* مؤشرات الشريحتين في أسفل البانر */
+.hero-indicators {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-xs);
+    z-index: 3;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: 2px solid var(--color-gold);
+}
+
+.indicator:first-child {
+    animation: indicatorPulse1 10s infinite;
+}
+
+.indicator:last-child {
+    animation: indicatorPulse2 10s infinite;
+}
+
+@keyframes indicatorPulse1 {
+    0%, 45% { background: var(--color-gold); }
+    50%, 100% { background: rgba(255, 255, 255, 0.4); }
+}
+
+@keyframes indicatorPulse2 {
+    0%, 45% { background: rgba(255, 255, 255, 0.4); }
+    50%, 95% { background: var(--color-gold); }
+    100% { background: rgba(255, 255, 255, 0.4); }
+}
+
+
+/* ============================================================
+   7. عناوين الأقسام المشتركة (Section Header)
+   تنسيق موحّد لعناوين كل الأقسام مع زخرفة ✦
+   ============================================================ */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    padding-top: var(--spacing-xl);
+}
+
+.section-ornament {
+    color: var(--color-gold);
+    font-size: 1.2rem;
+    margin: 0 var(--spacing-sm);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    color: var(--color-green-dark);
+    display: inline;
+    margin: var(--spacing-sm) 0;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-sm);
+}
+
+
+/* ============================================================
+   8. أقسام البرامج (Programs Sections)
+   كل قسم في صفحة HTML مستقلة - تظهر البرامج مباشرة
+   ============================================================ */
+.programs-section {
+    padding-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+}
+
+.programs-section .section-header {
+    padding-top: var(--spacing-md);
+}
+
+/* خلفيات مختلفة لكل قسم */
+.flight-section {
+    background: linear-gradient(180deg, var(--color-cream) 0%, rgba(13, 27, 62, 0.04) 100%);
+}
+
+.bus-section {
+    background: linear-gradient(180deg, rgba(26, 77, 58, 0.04) 0%, var(--color-cream) 100%);
+}
+
+.cars-section {
+    background: linear-gradient(180deg, var(--color-cream) 0%, rgba(201, 162, 39, 0.06) 100%);
+}
+
+.installments-section {
+    background: linear-gradient(180deg, rgba(13, 27, 62, 0.04) 0%, var(--color-cream) 100%);
+}
+
+/* شبكة بطاقات البرامج */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* ============================================================
+   9. الأزرار (Buttons)
+   btn-primary لزر الحجز
+   ============================================================ */
+.btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+    color: var(--color-green-dark);
+    border-color: var(--color-gold);
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+    border-color: var(--color-green-dark);
+}
+
+.btn-primary {
+    background: var(--color-green-dark);
+    color: var(--color-white);
+    border-color: var(--color-green-dark);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--color-gold);
+    color: var(--color-green-dark);
+    border-color: var(--color-gold);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+
+/* ============================================================
+   10. بطاقة البرنامج (Program Card)
+   القالب الذي تنسخه لإضافة برنامج جديد
+   ============================================================ */
+.program-card {
+    background: var(--color-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-cream-dark);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 45px rgba(10, 46, 31, 0.18);
+}
+
+/* حاوية صورة البرنامج */
+.program-card-image {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-gold);
+}
+
+.program-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.program-card:hover .program-card-image img {
+    transform: scale(1.05);
+}
+
+.program-card-body {
+    padding: var(--spacing-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.program-card-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px dashed var(--color-cream-dark);
+}
+
+/* قائمة تفاصيل البرنامج */
+.program-details {
+    flex: 1;
+    margin-bottom: var(--spacing-md);
+}
+
+.program-details li {
+    font-size: 0.92rem;
+    color: var(--color-text-light);
+    padding: 0.35rem 0;
+    border-bottom: 1px dotted rgba(201, 162, 39, 0.2);
+}
+
+.program-details li:last-child {
+    border-bottom: none;
+}
+
+.program-details strong {
+    color: var(--color-green-dark);
+    font-weight: 600;
+}
+
+/* أزرار بطاقة البرنامج: حجز + حذف */
+.program-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: auto;
+}
+
+.btn-delete {
+    background: transparent;
+    color: #a32a2a;
+    border: 2px solid #a32a2a;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-delete:hover,
+.btn-delete:focus {
+    background: #a32a2a;
+    color: var(--color-white);
+}
+
+.btn-edit {
+    background: transparent;
+    color: var(--color-green-dark);
+    border: 2px solid var(--color-green-dark);
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-edit:hover,
+.btn-edit:focus {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+}
+
+/* النافذة المنبثقة للتعديل (Edit Modal) */
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.edit-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.edit-modal-content {
+    background: var(--color-white);
+    border: 2px solid var(--color-gold);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    transform: translateY(20px);
+    transition: transform 0.25s ease;
+}
+
+.edit-modal-overlay.active .edit-modal-content {
+    transform: translateY(0);
+}
+
+.edit-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-cream-dark);
+}
+
+.edit-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--color-navy);
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--color-text-light);
+    cursor: pointer;
+    line-height: 1;
+    transition: color var(--transition);
+}
+
+.btn-close-modal:hover {
+    color: #a32a2a;
+}
+
+.edit-modal-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+    margin-top: var(--spacing-md);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+
+
+/* ============================================================
+   13. قسم من نحن (About Section)
+   إطار مقوس بزخرفة عثمانية
+   ============================================================ */
+.about-section {
+    padding-bottom: var(--spacing-xl);
+    background-color: var(--color-white);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-frame {
+    background: var(--color-cream);
+    border: 3px double var(--color-gold);
+    border-radius: 16px;
+    padding: var(--spacing-lg);
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+/* زوايا زخرفية في الإطار */
+.about-frame::before,
+.about-frame::after {
+    content: '❋';
+    position: absolute;
+    color: var(--color-gold);
+    font-size: 1.5rem;
+}
+
+.about-frame::before {
+    top: -12px;
+    right: 20px;
+    background: var(--color-cream);
+    padding: 0 8px;
+}
+
+.about-frame::after {
+    bottom: -12px;
+    left: 20px;
+    background: var(--color-cream);
+    padding: 0 8px;
+}
+
+.about-frame p {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--color-text);
+    text-align: justify;
+}
+
+
+/* ============================================================
+   روابط الأقسام - تحت "من نحن" (خارج الإطار)
+   ============================================================ */
+.sections-links-block {
+    padding-bottom: var(--spacing-xl);
+    background-color: var(--color-cream);
+}
+
+.sections-links-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sections-link {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-green-dark);
+    background: var(--color-white);
+    border: 2px solid var(--color-gold);
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    transition: all var(--transition);
+}
+
+.sections-link:hover,
+.sections-link:focus {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+    border-color: var(--color-green-dark);
+}
+
+
+/* ============================================================
+   زر العودة + نموذج إضافة برنامج (صفحات الأقسام)
+   ============================================================ */
+.btn-back {
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+    background: var(--color-white);
+    color: var(--color-green-dark);
+    border: 2px solid var(--color-green-dark);
+    padding: 0.6rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+.btn-back:hover,
+.btn-back:focus {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+}
+
+.add-program-box {
+    margin-top: var(--spacing-xl);
+    background: var(--color-white);
+    border: 2px dashed var(--color-gold);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.add-program-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-xs);
+    text-align: center;
+}
+
+.add-program-hint {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.95rem;
+}
+
+.add-program-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.add-program-form .form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.add-program-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-green-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.add-program-form input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 2px solid var(--color-cream-dark);
+    border-radius: 8px;
+    background: var(--color-cream);
+    direction: rtl;
+}
+
+.add-program-form input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+/* تنسيقات رفع الملفات ومعاينة الصور */
+.add-program-form input[type="file"] {
+    background: var(--color-white);
+    padding: 0.5rem;
+    cursor: pointer;
+    border: 2px dashed var(--color-gold);
+}
+
+.add-program-form input[type="file"]::file-selector-button {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 0.75rem;
+    transition: background var(--transition);
+}
+
+.add-program-form input[type="file"]::file-selector-button:hover {
+    background: var(--color-navy);
+}
+
+.image-preview-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xs);
+    padding: 0.5rem;
+    background: var(--color-cream);
+    border: 1px solid var(--color-cream-dark);
+    border-radius: 8px;
+}
+
+.image-preview-img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--color-gold);
+}
+
+.btn-remove-image {
+    background: #a32a2a;
+    color: var(--color-white);
+    border: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.btn-remove-image:hover {
+    background: #7a1f1f;
+}
+
+
+.add-program-message {
+    text-align: center;
+    margin-top: var(--spacing-sm);
+    font-weight: 600;
+    min-height: 1.5rem;
+}
+
+.add-program-message-success {
+    color: var(--color-green);
+}
+
+.add-program-message-error {
+    color: #a32a2a;
+}
+
+.programs-empty-message {
+    text-align: center;
+    color: var(--color-text-light);
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* ============================================================
+   14. الفوتر (Footer)
+   معلومات التواصل - الهاتف والسوشيال والعنوان هنا فقط
+   ============================================================ */
+.site-footer {
+    background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-navy) 100%);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0 var(--spacing-md);
+    border-top: 4px solid var(--color-gold);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-gold-light);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+}
+
+.footer-desc,
+.footer-address {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.footer-list li {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+}
+
+.footer-social li {
+    padding: 0.35rem 0;
+}
+
+.footer-social a,
+.footer-list a,
+.footer-address a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-social a:hover,
+.footer-social a:focus,
+.footer-list a:hover,
+.footer-list a:focus,
+.footer-address a:hover,
+.footer-address a:focus {
+    color: var(--color-gold-light);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   15. التصميم المتجاوب (Responsive)
+   تعديلات للجوال والشاشات الصغيرة
+   ============================================================ */
+@media (max-width: 768px) {
+    .section-header {
+        padding-top: var(--spacing-lg);
+    }
+
+    .programs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sections-links-list {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sections-link {
+        text-align: center;
+    }
+
+    .add-program-form .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-slider {
+        height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .office-name {
+        font-size: 1.5rem;
+    }
+
+    .about-frame {
+        padding: var(--spacing-md);
+    }
+}
+
+
+/* ============================================================
+   16. إمكانية الوصول وتقليل الحركة
+   للمستخدمين الذين يفضلون تقليل الحركات
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-slide-kaaba,
+    .hero-slide-madinah,
+    .indicator:first-child,
+    .indicator:last-child {
+        animation: none;
+    }
+
+    .hero-slide-kaaba {
+        opacity: 1;
+        z-index: 2;
+    }
+
+    .hero-slide-madinah {
+        opacity: 0;
+        z-index: 1;
+    }
+
+    .program-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ============================================================
+   17. لوحة التحكم والإدارة (Admin Dashboard Styles)
+   ============================================================ */
+.admin-body {
+    background-color: var(--color-cream-light);
+}
+
+.admin-header {
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-green-dark) 100%);
+    color: var(--color-white);
+    padding: var(--spacing-md) 0;
+    border-bottom: 3px solid var(--color-gold);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.admin-header-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-gold-light);
+    margin-bottom: 0.2rem;
+}
+
+.admin-header-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.admin-header-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--color-gold-light);
+    border: 2px solid var(--color-gold);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.btn-outline-gold:hover {
+    background: var(--color-gold);
+    color: var(--color-navy);
+}
+
+.btn-danger-sm {
+    background: #a32a2a;
+    color: var(--color-white);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.btn-danger-sm:hover {
+    background: #7a1f1f;
+}
+
+/* شاشة تسجيل دخول الآدمن */
+.admin-auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: var(--spacing-xl) 0;
+}
+
+.admin-auth-card {
+    background: var(--color-white);
+    border: 2px solid var(--color-gold);
+    border-radius: 16px;
+    padding: var(--spacing-xl);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-auth-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.admin-auth-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-xs);
+}
+
+.admin-auth-card p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ألسنة التنقل بين الأقسام (Tabs) */
+.admin-dashboard {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+}
+
+.admin-tabs-bar {
+    margin-bottom: var(--spacing-lg);
+}
+
+.admin-section-heading {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+}
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    background: var(--color-white);
+    padding: var(--spacing-xs);
+    border-radius: 10px;
+    border: 1px solid var(--color-cream-dark);
+}
+
+.admin-tab {
+    flex: 1;
+    min-width: 180px;
+    background: transparent;
+    border: 2px solid transparent;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+}
+
+.admin-tab:hover {
+    background: var(--color-cream);
+    color: var(--color-green-dark);
+}
+
+.admin-tab.active {
+    background: var(--color-green-dark);
+    color: var(--color-gold-light);
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    background: var(--color-white);
+    border-right: 4px solid var(--color-gold);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-status-banner h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-navy);
+}
+
+.admin-count-badge {
+    background: var(--color-cream);
+    color: var(--color-green-dark);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid var(--color-gold);
+}
+
+.admin-header-badge {
+    display: inline-block;
+    background: rgba(201, 162, 39, 0.2);
+    color: var(--color-gold-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--color-gold);
+}
+
+.admin-setup-banner {
+    background: #fff8e6;
+    border: 2px solid var(--color-gold);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.admin-setup-banner h3 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.2rem;
+}
+
+.admin-setup-steps {
+    margin: 0 0 var(--spacing-sm);
+    padding-right: 1.25rem;
+    color: var(--color-text);
+    line-height: 1.8;
+}
+
+.admin-setup-steps a {
+    color: var(--color-green-dark);
+    font-weight: 700;
+}
+
+.admin-setup-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.admin-info-banner {
+    background: rgba(26, 77, 58, 0.08);
+    border: 1px solid var(--color-green-dark);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.admin-info-banner p {
+    margin: 0;
+    color: var(--color-green-dark);
+    font-weight: 600;
+}
+
+.admin-info-note {
+    margin-top: 0.5rem !important;
+    font-size: 0.9rem;
+    font-weight: 500 !important;
+    color: var(--color-text-light) !important;
+}
+
+.programs-loading,
+.programs-error,
+.programs-empty-message {
+    text-align: center;
+    padding: var(--spacing-lg);
+    font-size: 1.05rem;
+    grid-column: 1 / -1;
+}
+
+.programs-loading {
+    color: var(--color-green-dark);
+}
+
+.programs-error {
+    color: #a32a2a;
+    background: rgba(163, 42, 42, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(163, 42, 42, 0.2);
+}
+
+.admin-status-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.admin-footer {
+    margin-top: var(--spacing-xl);
+}
+
+.admin-auth-card a {
+    color: var(--color-green-dark);
+    font-weight: 600;
+}
+
+.admin-link {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-weight: 600;
+    color: var(--color-gold-light) !important;
+}
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة النشر والإدارة | مكتب الحاج علي الكرجية والحاج سعد الجداع</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+    <!-- واجهة الإدارة — للنشر فقط، الزبائن يرون index.html -->
+    <header class="admin-header">
+        <div class="container admin-header-content">
+            <div>
+                <p class="admin-header-badge">واجهة النشر</p>
+                <h1 class="admin-header-title">🔐 لوحة إدارة البرامج</h1>
+                <p class="admin-header-subtitle">مكتب الحاج علي الكرجية والحاج سعد الجداع</p>
+            </div>
+            <div class="admin-header-actions">
+                <a href="index.html" class="btn btn-outline-gold" target="_blank">🌐 فتح موقع الزبائن</a>
+                <button type="button" id="admin-logout-btn" class="btn btn-danger-sm" style="display:none;">خروج 🚪</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="admin-auth-box" class="container admin-auth-container">
+        <div class="admin-auth-card">
+            <span class="admin-auth-icon">🔒</span>
+            <h2>دخول لوحة النشر</h2>
+            <p>هذه الصفحة مخصصة للإدارة فقط. الزبائن يدخلون من <a href="index.html">الصفحة الرئيسية</a>.</p>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <input type="password" id="admin-pin-input" placeholder="أدخل الرمز السرّي (الافتراضي 1234)" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">دخول اللوحة</button>
+                <p id="admin-auth-error" class="add-program-message add-program-message-error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة النشر (بعد تسجيل الدخول) -->
+    <main id="admin-dashboard-content" class="container admin-dashboard" style="display: none;">
+
+        <div id="firebase-setup-banner" class="admin-setup-banner">
+            <h3>⚙️ خطوة واحدة لتشتغل على كل الأجهزة</h3>
+            <ol class="admin-setup-steps">
+                <li>ادخل <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> وأنشئ مشروع مجاني</li>
+                <li>Build → Realtime Database → Create Database → <strong>Start in test mode</strong></li>
+                <li>Project Settings ⚙️ → Your apps → Web → انسخ الإعدادات</li>
+                <li>الصقها في ملف <strong>firebase-config.js</strong> واحفظ</li>
+            </ol>
+            <p class="admin-setup-note">بدون قاعدة بيانات — مجاني — أي جهاز يشوف البرامج</p>
+        </div>
+
+        <div class="admin-info-banner">
+            <p>✅ تنشر هنا → <strong>كل الأجهزة</strong> (جوال، كمبيوتر، أي متصفح) تشوف البرنامج.</p>
+        </div>
+
+        <div class="admin-tabs-bar">
+            <h2 class="admin-section-heading">اختر القسم لنشر البرامج فيه:</h2>
+            <div class="admin-tabs" id="admin-tabs">
+                <button type="button" class="admin-tab active" data-section="bus">🚌 قسم البر (الحافلات)</button>
+                <button type="button" class="admin-tab" data-section="flight">✈️ قسم الطيران</button>
+                <button type="button" class="admin-tab" data-section="cars">🚗 قسم السيارات الخاصة</button>
+                <button type="button" class="admin-tab" data-section="installments">💳 قسم الأقساط</button>
+            </div>
+        </div>
+
+        <div class="admin-status-banner">
+            <h3 id="current-section-title">🚌 البرامج الحالية في: قسم البر (الحافلات)</h3>
+            <div class="admin-status-actions">
+                <span id="current-section-count" class="admin-count-badge">عدد البرامج: 0</span>
+                <a id="admin-preview-link" href="bus.html" class="btn btn-outline-gold btn-sm" target="_blank">👁 معاينة صفحة الزبائن</a>
+            </div>
+        </div>
+
+        <div class="programs-grid" id="programs-grid" data-section-id="bus"></div>
+
+        <div class="add-program-box">
+            <h3 class="add-program-title" id="add-program-box-title">➕ إضافة برنامج جديد إلى قسم البر (الحافلات)</h3>
+            <p class="add-program-hint">املأ البيانات واضغط «نشر البرنامج» — سيظهر للزبائن مباشرة</p>
+            <form class="add-program-form" id="add-program-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program-title">عنوان البرنامج</label>
+                        <input type="text" id="program-title" name="title" placeholder="مثال: عمرة جديدة" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="program-image">صورة البرنامج (اختيار ملف من الجهاز)</label>
+                        <input type="file" id="program-image" name="image_file" accept="image/*">
+                        <div id="image-preview-container" class="image-preview-container" style="display: none;">
+                            <img id="image-preview-img" src="" alt="معاينة الصورة" class="image-preview-img">
+                            <button type="button" id="remove-image-btn" class="btn-remove-image">إزالة الصورة ✖</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program-date">تاريخ السفر</label>
+                        <input type="text" id="program-date" name="date" placeholder="مثال: 1 و 15 من كل شهر" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="program-duration">مدة الرحلة</label>
+                        <input type="text" id="program-duration" name="duration" placeholder="مثال: 10 أيام">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program-madinah">الإقامة في المدينة المنورة</label>
+                        <input type="text" id="program-madinah" name="madinah" placeholder="مثال: 3 ليالي - فندق 4 نجوم">
+                    </div>
+                    <div class="form-group">
+                        <label for="program-makkah">الإقامة في مكة المكرمة</label>
+                        <input type="text" id="program-makkah" name="makkah" placeholder="مثال: 7 ليالي - فندق 4 نجوم">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="program-price">السعر</label>
+                    <input type="text" id="program-price" name="price" placeholder="مثال: 950,000 دينار عراقي" required>
+                </div>
+                <div class="form-group">
+                    <label for="program-services">الخدمات المشمولة</label>
+                    <input type="text" id="program-services" name="services" placeholder="مثال: نقل، فندق، وجبات، مرشد">
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">📢 نشر البرنامج للزبائن</button>
+                <p class="add-program-message" id="add-program-message" aria-live="polite"></p>
+            </form>
+        </div>
+
+    </main>
+
+    <footer class="site-footer admin-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 مكتب الحاج علي الكرجية والحاج سعد الجداع — لوحة النشر (admin.html)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="programs-data.js"></script>
+    <script src="programs-admin.js"></script>
+</body>
+
+</html>

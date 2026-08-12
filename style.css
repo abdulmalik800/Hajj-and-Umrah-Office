@@ -356,6 +356,7 @@ ul {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: var(--spacing-lg);
+    align-items: start;
 }
 
 
@@ -414,12 +415,12 @@ ul {
 .program-card {
     background: var(--color-white);
     border-radius: 12px;
-    overflow: hidden;
     box-shadow: var(--shadow-card);
     border: 1px solid var(--color-cream-dark);
     transition: transform var(--transition), box-shadow var(--transition);
     display: flex;
     flex-direction: column;
+    height: auto;
 }
 
 .program-card:hover {
@@ -427,24 +428,24 @@ ul {
     box-shadow: 0 14px 45px rgba(10, 46, 31, 0.18);
 }
 
-/* حاوية صورة البرنامج — تعرض الصورة كاملة بحجمها الطبيعي */
+/* حاوية صورة البرنامج — الصورة كاملة بحجمها الطبيعي (طولية أو عرضية) */
 .program-card-image {
-    overflow: hidden;
+    flex-shrink: 0;
+    width: 100%;
     border-bottom: 3px solid var(--color-gold);
     background: var(--color-cream);
     line-height: 0;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
 }
 
 .program-card-image img {
     width: 100%;
-    height: auto;
+    height: auto !important;
+    max-width: 100%;
+    max-height: none;
     display: block;
-    object-fit: contain;
-    transition: opacity var(--transition);
-}
-
-.program-card:hover .program-card-image img {
-    opacity: 0.92;
+    vertical-align: top;
 }
 
 .program-card-body {

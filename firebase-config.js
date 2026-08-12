@@ -1,19 +1,15 @@
 /**
- * إعداد Firebase — خطوة واحدة وتشتغل على كل الأجهزة
- *
- * 1) ادخل https://console.firebase.google.com وأنشئ مشروع مجاني
- * 2) Build → Realtime Database → Create Database → Start in test mode
- * 3) Project settings → Your apps → Web → انسخ الإعدادات والصقها هنا
+ * إعداد Firebase — مشروع Hajj and Umrah Office
  */
 
 var FIREBASE_CONFIG = {
-    apiKey: 'YOUR_API_KEY',
-    authDomain: 'YOUR_PROJECT.firebaseapp.com',
-    databaseURL: 'https://YOUR_PROJECT-default-rtdb.firebaseio.com',
-    projectId: 'YOUR_PROJECT',
-    storageBucket: 'YOUR_PROJECT.appspot.com',
-    messagingSenderId: '000000000000',
-    appId: '1:000000000000:web:0000000000000000000000'
+    apiKey: 'AIzaSyAxTZ2uhhfnw0IczTwdvP8BNA-nvRc1090',
+    authDomain: 'hajj-and-umrah-office.firebaseapp.com',
+    databaseURL: 'https://hajj-and-umrah-office-default-rtdb.firebaseio.com',
+    projectId: 'hajj-and-umrah-office',
+    storageBucket: 'hajj-and-umrah-office.firebasestorage.app',
+    messagingSenderId: '698494993887',
+    appId: '1:698494993887:web:c8beda259565783219b06a'
 };
 
 function isFirebaseConfigured() {
